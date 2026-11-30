@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="Välj en Axis-kamera för ett test. Utgå från kundens installation och scenen, välj kameratyp och jämför P32-modeller.">
+  <title>Kameraguiden · Markus Lejon</title>
+  <link rel="canonical" href="https://devmarkuslejon.github.io/projects/kameraguiden/">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Till innehållet</a>
+  <header class="site-header">
+    <nav class="wrap nav-shell" aria-label="Huvudmeny">
+      <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">ML<span>.</span></span>Markus Lejon</a>
+      <a class="text-link" href="../../#projects">Till projekten ↗</a>
+    </nav>
+  </header>
+  <main id="main" class="guide wrap">
+    <header class="intro">
+      <p class="eyebrow">Kameraguiden</p>
+      <h1>Vilken kamera ska<br>du <em>testa med?</em></h1>
+      <p>Utgå från vad kunden har installerat och vad du behöver se i bilden. Hitta en kameratyp för scenen och jämför testkandidater i Axis P32-serie.</p>
+    </header>
+    <noscript>
+      <section class="fallback">
+        <h2>Välj en testkamera</h2>
+        <p>Har du en inventarielista? Börja med exakt modell, objektiv och AXIS OS-version. Utan inventering är modellvalet en teknisk kandidat och kundförekomsten okänd.</p>
+        <p>En fast dome passar en bestämd vy. Titta på PTZ om kameran ska följa ett objekt och på panorama om hela ytan behöver synas samtidigt. <a href="https://www.axis.com/products/network-cameras">Se kameratyper hos Axis.</a></p>
+        <p>För de P32-varianter som guiden jämför anger LV en inomhusmodell och LVE en utomhusmodell. P3275, P3277 och P3278 ger 2, 5 respektive 8 MP. Motsvarande P328-modeller har också en inbyggd akustisk sensor. <a href="https://www.axis.com/products/axis-p32-series">Jämför P32 hos Axis.</a></p>
+        <p>Aktivera JavaScript för att använda filtren och lägga modeller sida vid sida.</p>
+      </section>
+    </noscript>
+    <div id="interactive" hidden>
+      <div class="workspace">
+        <form id="choices" class="choices" aria-label="Val för testkameran">
+          <fieldset><legend>Kundunderlag</legend>
+            <label for="evidence">Vad vet du om installationen?</label>
+            <select id="evidence" name="evidence">
+              <option value="unknown">Jag saknar underlag</option>
+              <option value="family">Jag känner till kamerafamiljen</option>
+              <option value="model">Jag vet exakt modell</option>
+            </select>
+            <p id="evidence-note" class="hint"></p>
+          </fieldset>
+          <fieldset><legend>Kameratyp</legend>
+            <label for="scene">Vad behöver scenen visa?</label>
+            <select id="scene" name="scene">
+              <option value="dome">En fast vy, exempelvis en entré</option>
+              <option value="bullet">Ett tydligt riktat utsnitt längs en passage</option>
+              <option value="box">En fast vy med särskilda objektivkrav</option>
+              <option value="ptz">Ett rörligt objekt som jag vill följa och zooma in på</option>
+              <option value="panorama">Flera riktningar samtidigt</option>
+              <option value="modular">En vy där bara sensorhuvudet får plats</option>
+              <option value="thermal">Värmeskillnader när synligt ljus saknas</option>
+            </select>
+          </fieldset>
+          <fieldset id="p32"><legend>P32-modell</legend>
+            <div class="fields">
+              <label>Plattform<select id="chip" name="chip">
+                <option value="9">ARTPEC-9</option><option value="8">ARTPEC-8</option>
+              </select></label>
+              <label>Miljö<select id="place" name="place">
+                <option value="outside">Utomhus</option><option value="inside">Inomhus</option>
+              </select></label>
+              <label>Videoupplösning<select id="mp" name="mp">
+                <option value="2">2 MP · 1080p</option><option value="5">5 MP</option><option value="8">8 MP · 4K UHD</option>
+              </select></label>
+              <label>Inbyggd akustisk sensor<select id="audio" name="audio">
+                <option value="optional">Inget krav</option><option value="required">Krävs för mitt test</option>
+              </select></label>
+            </div>
+          </fieldset>
+        </form>
+        <section class="result" aria-labelledby="result-title">
+          <div aria-live="polite" aria-atomic="true">
+            <p class="eyebrow" id="result-label"></p>
+            <h2 id="result-title"></h2>
+            <p id="result-note"></p>
+            <figure id="pixel-figure" hidden>
+              <div class="frame" aria-hidden="true"><div id="active-pixels"></div></div>
+              <figcaption id="pixel-caption"></figcaption>
+            </figure>
+            <dl id="specs"></dl>
+          </div>
+          <a class="result-link" id="source-link" href="https://www.axis.com/products/axis-p32-series">Produktuppgifter hos Axis ↗</a>
+          <button type="button" id="pin" hidden>Lägg till i jämförelsen</button>
+        </section>
+      </div>
+      <section class="comparison" aria-labelledby="compare-title">
+        <h2 id="compare-title">Din jämförelse</h2>
+        <p id="compare-help">Lägg till upp till fyra P32-modeller för att jämföra deras egenskaper sida vid sida.</p>
+        <div class="table-scroll" role="region" aria-label="Modelljämförelse" tabindex="0" id="compare-wrap" hidden>
+          <table id="compare-table" aria-labelledby="compare-title"></table>
+        </div>
+        <p class="sr-only" id="compare-status" role="status"></p>
+      </section>
+    </div>
+    <footer class="sources">
+      <h2>Om underlaget</h2>
+      <p>Oberoende guide av Markus Lejon. Modelluppgifterna kommer från Axis. Vägvalen är förslag på vad som passar ett test. Hur vanlig en modell är hos kunder behöver beläggas med installationsdata för den aktuella kundgruppen.</p>
+      <p>Urvalet omfattar P326-, P327- och P328-modeller med beteckningen LV eller LVE. Objektivvarianter och specialutföranden beskrivs på respektive produktsida.</p>
+      <div><a href="https://www.axis.com/products/network-cameras">Kameratyper ↗</a>
+      <a href="https://www.axis.com/products/axis-p32-series">P32-serien ↗</a>
+      <a href="https://www.axis.com/dam/public/permalink/247887/comparison-tables--offerings-en-US_247887.pdf">Tidigare P32-modeller (PDF) ↗</a></div>
+    </footer>
+  </main>
+</body>
+</html>
