@@ -1,0 +1,59 @@
+.reading { max-width: 1080px; }
+.reading-intro { padding-block: clamp(2.75rem, 7vw, 6rem) 2rem; }
+.reading-intro h1 { margin-bottom: 1rem; }
+.reading-intro p {
+  max-width: 50ch;
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  line-height: 1.55;
+}
+.nav-links [aria-current="page"] { color: var(--teal); text-decoration: underline; }
+.shelf-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.5rem;
+  padding-bottom: 1.75rem;
+}
+.shelf-links a { padding-block: .4rem; color: var(--teal); font-weight: 600; }
+.shelf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  column-gap: 3rem;
+  align-items: start;
+  border-top: 1px solid var(--ink);
+  padding-block: clamp(1.75rem, 4vw, 3rem);
+}
+.shelf h2 {
+  margin: 0;
+  scroll-margin-top: 1rem;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  color: var(--teal);
+}
+.book-list { margin: 0; padding: 0; list-style: none; }
+.book-list li + li { border-top: 1px solid var(--line); margin-top: 1.6rem; padding-top: 1.6rem; }
+.book-list h3 {
+  margin: 0 0 .4rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.5rem, 3vw, 2.125rem);
+  font-weight: 500;
+  letter-spacing: -.025em;
+}
+.book-list h3 a { text-decoration-thickness: 1px; text-decoration-color: var(--line); }
+.book-list h3 a:hover, .book-list h3 a:focus-visible { color: var(--teal); text-decoration-color: currentColor; }
+.book-format {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: .3rem;
+  padding: .2rem .4rem;
+  border: 1px solid var(--line);
+  font: normal .875rem/1.1 "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0;
+}
+.author { margin: 0 0 .65rem; font-size: 1rem; color: var(--teal); }
+.book-note { max-width: 60ch; margin: 0; font-size: 1rem; line-height: 1.6; }
+.book-note cite { font-style: italic; }
+@media (max-width: 650px) {
+  .shelf { grid-template-columns: 1fr; row-gap: 1.5rem; }
+  .shelf h2 { font-size: 1.125rem; letter-spacing: -.015em; }
+}
